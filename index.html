@@ -1,17 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>오시는 길</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 40px 20px;
   background: #f5f5f5;
   font-family: Arial, sans-serif;
 }
+
 .container {
   max-width: 520px;
   margin: 40px auto;
@@ -20,7 +26,64 @@ body {
   border-radius: 18px;
   text-align: center;
 }
-h1 { font-size: 30px; margin-bottom: 30px; }
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+/* 주소 영역 */
+.address-box {
+  padding: 20px 15px;
+  margin-bottom: 25px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.address-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.address-text {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.address-guide {
+  font-size: 12px;
+  color: #999;
+  margin: 12px 0;
+}
+
+.copy-button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #171717;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  background: #444;
+}
+
+.copy-message {
+  display: none;
+  margin-top: 9px;
+  font-size: 13px;
+  color: #555;
+}
+
+/* 기존 길찾기 버튼 */
 a {
   display: block;
   padding: 20px 12px;
@@ -32,16 +95,87 @@ a {
   font-size: 17px;
   font-weight: bold;
 }
-a:hover { background: #444; }
+
+a:hover {
+  background: #444;
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
+
 <h1>오시는 길</h1>
-<a href="https://blog.naver.com/plusminus000_/224484473849">고속터미널역 3,7호선 이용</a>
-<a href="https://blog.naver.com/plusminus000_/224484478807">고속터미널역 9호선 이용</a>
-<a href="https://blog.naver.com/plusminus000_/224484485241">경부선, 영동선 이용</a>
-<a href="https://blog.naver.com/plusminus000_/224484494693">호남선 이용</a>
+
+<!-- 한의원 주소 복사 -->
+<div class="address-box">
+
+  <div class="address-title">한의원 주소</div>
+
+  <div class="address-text">
+    서울 서초구 반포대로 306 우진빌딩 3층 302호
+  </div>
+
+  <div class="address-guide">
+    버튼을 누르면 주소가 자동으로 복사됩니다.
+  </div>
+
+  <button class="copy-button" onclick="copyAddress()">
+    주소 복사
+  </button>
+
+  <div class="copy-message" id="copyMessage">
+    주소가 복사되었습니다.
+  </div>
+
 </div>
+
+<!-- 기존 길찾기 버튼 -->
+<a href="https://blog.naver.com/plusminus000_/224484473849">
+고속터미널역 3,7호선 이용
+</a>
+
+<a href="https://blog.naver.com/plusminus000_/224484478807">
+고속터미널역 9호선 이용
+</a>
+
+<a href="https://blog.naver.com/plusminus000_/224484485241">
+경부선, 영동선 이용
+</a>
+
+<a href="https://blog.naver.com/plusminus000_/224484494693">
+호남선 이용
+</a>
+
+</div>
+
+<script>
+async function copyAddress() {
+  const address = "서울 서초구 반포대로 306 우진빌딩 3층 302호";
+  const message = document.getElementById("copyMessage");
+
+  try {
+    await navigator.clipboard.writeText(address);
+    message.textContent = "주소가 복사되었습니다.";
+    message.style.display = "block";
+  } catch (error) {
+    const textarea = document.createElement("textarea");
+    textarea.value = address;
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    const success = document.execCommand("copy");
+    document.body.removeChild(textarea);
+
+    message.textContent = success
+      ? "주소가 복사되었습니다."
+      : "주소 복사에 실패했습니다. 주소를 직접 복사해 주세요.";
+
+    message.style.display = "block";
+  }
+}
+</script>
+
 </body>
 </html>
