@@ -49,38 +49,52 @@ a:hover {
   background: #444;
 }
 
-/* 한의원 주소 복사 버튼 */
-.address-button {
-  display: block;
-  width: 100%;
-  padding: 17px 12px;
-  margin: 14px 0;
-  border: none;
-  border-radius: 10px;
-  background: #171717;
-  color: white;
-  cursor: pointer;
-  font-family: Arial, sans-serif;
-}
-
-.address-button:hover {
-  background: #444;
-}
-
-.address-main {
-  display: block;
-  font-size: 19px;
+/* 지도 앱 영역 */
+.map-title {
+  font-size: 17px;
   font-weight: bold;
-  line-height: 1.35;
+  margin: 28px 0 14px;
 }
 
-.address-sub {
-  display: block;
-  margin-top: 3px;
-  font-size: 12px;
-  font-weight: normal;
-  line-height: 1.3;
+.map-buttons {
+  display: flex;
+  gap: 10px;
+  width: 100%;
 }
+
+.map-buttons a {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 15px 4px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* 티맵 */
+.tmap {
+  background: #0064FF;
+  color: white;
+}
+
+/* 카카오맵 */
+.kakao {
+  background: #FEE500;
+  color: #191919;
+}
+
+/* 네이버지도 */
+.naver {
+  background: #03C75A;
+  color: white;
+}
+
+.map-buttons a:hover {
+  opacity: 0.85;
+}
+
 </style>
 </head>
 
@@ -90,6 +104,7 @@ a:hover {
 
 <h1>오시는 길</h1>
 
+<!-- 기존 길찾기 버튼 -->
 <a href="https://blog.naver.com/plusminus000_/224484473849">
 고속터미널역 3,7호선 이용
 </a>
@@ -106,44 +121,37 @@ a:hover {
 호남선 이용
 </a>
 
-<!-- 한의원 주소 복사 버튼 -->
-<button class="address-button" onclick="copyAddress()">
-  <span class="address-main">한의원 주소</span>
-  <span class="address-sub" id="addressSub">
-    버튼을 누르면 주소가 자동으로 복사됩니다.
-  </span>
-</button>
+<!-- 지도 앱 바로가기 -->
+<div class="map-title">
+지도 앱으로 길찾기
+</div>
+
+<div class="map-buttons">
+
+<a class="tmap"
+href="https://tmap.life/e985a17f"
+target="_blank"
+rel="noopener noreferrer">
+티맵
+</a>
+
+<a class="kakao"
+href="https://kko.to/Jwum29n7Ik"
+target="_blank"
+rel="noopener noreferrer">
+카카오맵
+</a>
+
+<a class="naver"
+href="https://naver.me/xhPSiRn1"
+target="_blank"
+rel="noopener noreferrer">
+네이버지도
+</a>
 
 </div>
 
-<script>
-async function copyAddress() {
-  const address = "서울시 서초구 반포대로 306 우진빌딩 3층 플러스마이너스한의원";
-  const sub = document.getElementById("addressSub");
-
-  let success = false;
-
-  try {
-    await navigator.clipboard.writeText(address);
-    success = true;
-  } catch (error) {
-    const textarea = document.createElement("textarea");
-    textarea.value = address;
-    document.body.appendChild(textarea);
-    textarea.select();
-    success = document.execCommand("copy");
-    document.body.removeChild(textarea);
-  }
-
-  sub.textContent = success
-    ? "주소가 복사되었습니다."
-    : "복사에 실패했습니다. 주소를 직접 복사해 주세요.";
-
-  setTimeout(() => {
-    sub.textContent = "버튼을 누르면 주소가 자동으로 복사됩니다.";
-  }, 2500);
-}
-</script>
+</div>
 
 </body>
 </html>
